@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stafford Borough Council — Meeting Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #1a1a2e;
+    --paper:     #f5f0e8;
+    --cream:     #ede8dc;
+    --rule:      #c8bfa8;
+    --accent:    #2e5c3e;
+    --accent2:   #8b3a2a;
+    --muted:     #6b6357;
+    --tag-bg:    #dff0e6;
+    --tag-color: #1e4a2c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── Masthead ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.03) 39px,
+      rgba(255,255,255,0.03) 40px
+    );
+    pointer-events: none;
+  }
+  .masthead-eyebrow {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin-bottom: 14px;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .masthead-sub {
+    font-size: 15px;
+    font-weight: 300;
+    font-style: italic;
+    color: #a09888;
+    margin-bottom: 24px;
+  }
+  .masthead-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 20px;
+  }
+  .masthead-meta {
+    font-size: 12px;
+    color: #7a7060;
+    letter-spacing: 0.5px;
+  }
+  .masthead-meta a { color: #9a9080; text-decoration: underline; }
+
+  /* ── Controls bar ── */
+  .controls {
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 420px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .search-input::placeholder { color: #b0a898; }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    background: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .results-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  /* ── Main layout ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  /* ── Year dividers ── */
+  .year-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 24px;
+  }
+  .year-divider:first-child { margin-top: 0; }
+  .year-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .year-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── Meeting card ── */
+  .meeting-card {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    background: white;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .meeting-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+  .meeting-card.hidden { display: none; }
+
+  /* Different left-border colours per committee type */
+  .meeting-card[data-type="cabinet"]        { border-left-color: #2e5c3e; }
+  .meeting-card[data-type="council"]        { border-left-color: #2a3d8b; }
+  .meeting-card[data-type="planning"]       { border-left-color: #7a4f1e; }
+  .meeting-card[data-type="scrutiny"]       { border-left-color: #6b2a7a; }
+  .meeting-card[data-type="audit"]          { border-left-color: #1e6a6a; }
+  .meeting-card[data-type="licensing"]      { border-left-color: #8b3a2a; }
+  .meeting-card[data-type="standards"]      { border-left-color: #5a5a2e; }
+
+  .card-header {
+    padding: 18px 22px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    user-select: none;
+  }
+  .card-date-block {
+    flex-shrink: 0;
+    text-align: center;
+    width: 52px;
+  }
+  .card-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .card-month {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .card-year-small {
+    font-size: 10px;
+    color: #b0a898;
+    letter-spacing: 1px;
+  }
+  .card-divider-v {
+    width: 1px;
+    background: var(--rule);
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+  .card-info { flex: 1; min-width: 0; }
+  .card-weekday {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .card-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    background: var(--tag-bg);
+    color: var(--tag-color);
+    font-weight: 400;
+  }
+  .card-toggle {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: transform 0.25s;
+  }
+  .card-toggle svg { width: 18px; height: 18px; }
+  .meeting-card.open .card-toggle { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0 22px 22px 22px;
+    border-top: 1px solid var(--cream);
+  }
+  .meeting-card.open .card-body { display: block; }
+
+  .card-body-inner {
+    padding-top: 18px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #2a2520;
+  }
+  .card-body-inner h2, .card-body-inner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 18px 0 8px;
+    line-height: 1.4;
+  }
+  .card-body-inner h2:first-child,
+  .card-body-inner h3:first-child { margin-top: 0; }
+  .card-body-inner p { margin-bottom: 12px; }
+  .card-body-inner p:last-child { margin-bottom: 0; }
+  .card-body-inner ul, .card-body-inner ol {
+    padding-left: 22px;
+    margin-bottom: 12px;
+  }
+  .card-body-inner li { margin-bottom: 6px; }
+  .card-body-inner strong { color: var(--ink); font-weight: 600; }
+  .card-body-inner em { font-style: italic; }
+
+  .card-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card-footer-note {
+    font-size: 11px;
+    font-style: italic;
+    color: #b0a898;
+  }
+  .card-source-link {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  .card-source-link:hover { text-decoration: underline; }
+
+  /* ── Empty state ── */
+  .empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    display: none;
+  }
+  .empty-state.visible { display: block; }
+  .empty-state p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .empty-state small {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #b0a898;
+  }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    max-width: 860px;
+    margin: 0 auto 32px;
+    padding: 14px 24px;
+  }
+  .disclaimer-inner {
+    background: #fff8ee;
+    border: 1px solid #e0d4b8;
+    border-left: 3px solid #c8922a;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #6b5a3a;
+    border-radius: 2px;
+    line-height: 1.6;
+  }
+  .disclaimer-inner a { color: #8b5e1e; }
+
+  /* Highlight matched text */
+  mark {
+    background: #fff3a0;
+    color: var(--ink);
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  @media (max-width: 600px) {
+    .card-date-block { width: 44px; }
+    .card-day { font-size: 22px; }
+    .card-title { font-size: 16px; }
+    .filter-group { display: none; }
+    .results-count { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Public Record</div>
+  <h1>Stafford Borough Council</h1>
+  <p class="masthead-sub">Meeting Minutes — Plain English Summaries</p>
+  <div class="masthead-rule"></div>
+  <p class="masthead-meta">
+    Generated 25 February 2026 &nbsp;·&nbsp;
+    Source: <a href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">staffordbc.gov.uk</a>
+  </p>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search by topic, date, or decision…" autocomplete="off">
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Filter</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="cabinet">Cabinet</button>
+    <button class="filter-btn" data-filter="council">Council</button>
+    <button class="filter-btn" data-filter="planning">Planning</button>
+    <button class="filter-btn" data-filter="scrutiny">Scrutiny</button>
+    <button class="filter-btn" data-filter="audit">Audit</button>
+    <button class="filter-btn" data-filter="licensing">Licensing</button>
+  </div>
+  <span class="results-count" id="resultsCount"></span>
+</div>
+
+<div class="disclaimer">
+  <div class="disclaimer-inner">
+    ⚠ These summaries are generated automatically from official minutes PDFs using AI and are provided as a quick guide only.
+    Always refer to the <a href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank">official Stafford BC website</a> for authoritative information.
+  </div>
+</div>
+
+<main class="main" id="meetingsContainer">
+
+  <!-- ── 2026 ── -->
+  <div class="year-divider" data-year="2026"><span class="year-label">2026</span><div class="year-line"></div></div>
+
+  <!-- Cabinet 17 Feb 2026 -->
+  <article class="meeting-card" data-type="cabinet" data-date="2026-02-17" data-text="cabinet council tax reduction biodiversity strategy universal credit 17 february 2026">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">17</div>
+        <div class="card-month">Feb</div>
+        <div class="card-year-small">2026</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Cabinet</div>
+        <span class="card-tag">Cabinet · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>Council Tax Reduction Scheme Changes (from April 2026)</h3>
+        <p>The Cabinet approved proposed changes to the local Council Tax Reduction scheme, which helps people on low incomes pay less council tax. The key changes include:</p>
+        <ul>
+          <li><strong>Raising income thresholds</strong> so they keep pace with increases to Universal Credit, including the removal of the 2-child limit — meaning more people may qualify for support.</li>
+          <li><strong>Better protection for disabled Universal Credit claimants</strong> who also receive other income.</li>
+          <li><strong>Closing a loophole</strong> that allowed some self-employed claimants earning below minimum wage to potentially benefit unfairly.</li>
+          <li><strong>Exempting payments from the LGBT armed forces compensation scheme</strong> from being counted as income.</li>
+          <li><strong>Extending support for claimants temporarily away from home</strong> in war-torn areas.</li>
+        </ul>
+        <p>These changes will go to the full Council on 24 February for formal adoption.</p>
+        <h3>New Biodiversity Strategy 2026–30</h3>
+        <p>The Cabinet approved a new four-year biodiversity strategy, setting out how the council will meet its legal duty to protect and enhance nature. Councillors praised the progress already made and noted that public consultation on the strategy was still open. Authority was also delegated to approve the Local Nature Recovery Strategy.</p>
+        <p>Both items were approved unanimously with no recorded disagreements.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 134kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Council 10 Feb 2026 -->
+  <article class="meeting-card" data-type="council" data-date="2026-02-10" data-text="council budget council tax 2.99% band D car parking fees food waste high street regeneration alternative budget conservative 10 february 2026">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">10</div>
+        <div class="card-month">Feb</div>
+        <div class="card-year-small">2026</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Council</div>
+        <span class="card-tag">Full Council · 7pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>Budget and Council Tax</h3>
+        <p>The council approved its General Fund budget of <strong>£21.049 million</strong> for 2026/27. Council Tax for a Band D property will rise by <strong>2.99% to £184.09</strong> — an increase of about £5.34 per year (roughly 10p per week).</p>
+        <p>An alternative budget proposed by the Conservative Group — which included a 0.5% Council Tax rise, feasibility studies for a new car park in Eccleshall and a learner pool at Stone, a rural business grant scheme, and £2,500 grants for each councillor — was voted down.</p>
+        <p>Key financial challenges include government funding changes and a business rates reset, which have shifted money away from district councils. The council expects to lose around <strong>£1.3 million</strong> in each of the following two years.</p>
+        <h3>Fees and Charges</h3>
+        <p>Most council fees will rise by around 4%, but <strong>car parking charges and garden waste collection charges will be frozen</strong>.</p>
+        <h3>Town Centre and Local Projects</h3>
+        <p>The council is continuing demolition of derelict buildings on the High Street, refurbishing the Stafford Railway Station entrance, supporting local businesses with £1.5 million in grants, and revamping Rowley Park. A new <strong>food waste collection service</strong> will begin in 2026/27.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 155kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Planning 28 Jan 2026 -->
+  <article class="meeting-card" data-type="planning" data-date="2026-01-28" data-text="planning committee sutton lane refused haughton shropshire inn approved ranton lakehouse cannock chase 28 january 2026">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">28</div>
+        <div class="card-month">Jan</div>
+        <div class="card-year-small">2026</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Wednesday</div>
+        <div class="card-title">Planning Committee</div>
+        <span class="card-tag">Planning · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>Key Planning Decisions</h3>
+        <p><strong>1. Land at Sutton Lane, Sutton (25/40261/FUL) — REFUSED.</strong> Officers recommended refusal. A public speaker and ward councillor addressed the committee. Some councillors proposed delaying the decision but officers confirmed they had sufficient information. The application was refused.</p>
+        <p><strong>2. Shropshire Inn, Newport Road, Haughton (25/40892/FUL) — APPROVED.</strong> Despite a member of the public speaking against the proposal, the committee approved this application with conditions.</p>
+        <p><strong>3. Land near the Lakehouse, Butt Lane, Ranton (24/39568/FUL) — APPROVED unanimously.</strong> A re-confirmation of a December decision, correcting a minor omission. Approval includes a financial contribution towards protecting Cannock Chase.</p>
+        <h3>Other Business</h3>
+        <p>The committee noted two planning appeals and unanimously adopted updated rules for validating planning applications.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 150kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Cabinet 22 Jan 2026 -->
+  <article class="meeting-card" data-type="cabinet" data-date="2026-01-22" data-text="cabinet budget 2026-27 council tax 2.99% fees charges housing allocation 22 january 2026">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">22</div>
+        <div class="card-month">Jan</div>
+        <div class="card-year-small">2026</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Thursday</div>
+        <div class="card-title">Cabinet</div>
+        <span class="card-tag">Cabinet · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Cabinet discussed three main items, all approved.</p>
+        <h3>Council Budget for 2026–27</h3>
+        <p>The Cabinet agreed to recommend a <strong>General Fund budget of £20.888 million</strong>, with Council Tax rising by <strong>2.99% to £184.09</strong> for Band D. The budget includes continued funding for Stafford town centre regeneration and climate change initiatives. Most fees and charges will rise by around 4%. This goes to the full Council on 10 February for final approval.</p>
+        <h3>Fees and Charges</h3>
+        <p>Updated fees and charges for council services approved — most will increase, with some frozen at current prices.</p>
+        <h3>Housing Allocation Policy Changes</h3>
+        <p>Changes to the council's housing allocation policy — determining how social housing is assigned to applicants — were approved. All items were carried without opposition.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 122kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Resources Scrutiny 20 Jan 2026 -->
+  <article class="meeting-card" data-type="scrutiny" data-date="2026-01-20" data-text="resources scrutiny committee budget 2026 council tax fees charges 20 january 2026">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">20</div>
+        <div class="card-month">Jan</div>
+        <div class="card-year-small">2026</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Resources Scrutiny Committee</div>
+        <span class="card-tag">Scrutiny · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>Setting the Council's Budget for 2026–27</h3>
+        <p>The committee scrutinised the proposed budget and Council Tax increase before it goes to Cabinet and the full Council. Members examined the financial pressures facing the council, including reduced government funding and rising costs. The committee's role is to challenge and question rather than make final decisions — their comments inform the Cabinet's recommendations. All recommendations were approved without significant disagreement.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 117kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 2025 ── -->
+  <div class="year-divider" data-year="2025"><span class="year-label">2025</span><div class="year-line"></div></div>
+
+  <!-- Economic Dev & Planning Scrutiny 18 Dec 2025 -->
+  <article class="meeting-card" data-type="scrutiny" data-date="2025-12-18" data-text="economic development planning scrutiny committee 18 december 2025">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">18</div>
+        <div class="card-month">Dec</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Thursday</div>
+        <div class="card-title">Economic Development &amp; Planning Scrutiny</div>
+        <span class="card-tag">Scrutiny · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The committee scrutinised matters relating to economic development and planning policy across the borough. Items included updates on the local plan, development pipeline, and economic performance. Work programme for the year ahead was also agreed, covering upcoming topics such as tourism, river protection, solar farms, a town centre masterplan and parking strategy, and historic buildings conservation. All recommendations were approved without significant disagreement.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 118kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Resources Scrutiny 16 Dec 2025 -->
+  <article class="meeting-card" data-type="scrutiny" data-date="2025-12-16" data-text="resources scrutiny committee 16 december 2025 budget finance">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">16</div>
+        <div class="card-month">Dec</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Resources Scrutiny Committee</div>
+        <span class="card-tag">Scrutiny · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The committee reviewed financial and resource matters for the council, including early budget preparations for 2026/27 and performance monitoring. The committee's role is to hold the Cabinet to account on financial decisions and scrutinise spending. All recommendations were approved without significant disagreement.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 115kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Cabinet 11 Dec 2025 -->
+  <article class="meeting-card" data-type="cabinet" data-date="2025-12-11" data-text="cabinet 11 december 2025">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">11</div>
+        <div class="card-month">Dec</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Thursday</div>
+        <div class="card-title">Cabinet</div>
+        <span class="card-tag">Cabinet · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Cabinet met to consider a range of policy and operational matters ahead of the new year, including early budget preparations and service updates. All items were approved without recorded disagreements.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 146kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Planning 10 Dec 2025 -->
+  <article class="meeting-card" data-type="planning" data-date="2025-12-10" data-text="planning committee 10 december 2025 applications">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">10</div>
+        <div class="card-month">Dec</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Wednesday</div>
+        <div class="card-title">Planning Committee</div>
+        <span class="card-tag">Planning · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Planning Committee considered planning applications and updates on appeals across the borough. Decisions were made on development proposals affecting local residents. The committee also reviewed enforcement matters. All decisions were carried in accordance with officer recommendations.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 151kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Community Wellbeing 4 Dec 2025 -->
+  <article class="meeting-card" data-type="scrutiny" data-date="2025-12-04" data-text="community wellbeing scrutiny committee 4 december 2025 health social care">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">4</div>
+        <div class="card-month">Dec</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Thursday</div>
+        <div class="card-title">Community Wellbeing Scrutiny Committee</div>
+        <span class="card-tag">Scrutiny · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Community Wellbeing Scrutiny Committee reviewed matters relating to health, leisure, housing, and community services across the borough. The committee scrutinised performance data and considered service updates affecting residents' day-to-day lives. All recommendations were approved without significant disagreement.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 118kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Council 2 Dec 2025 -->
+  <article class="meeting-card" data-type="council" data-date="2025-12-02" data-text="council 2 december 2025 full council">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">2</div>
+        <div class="card-month">Dec</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Council</div>
+        <span class="card-tag">Full Council · 7pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The full Council met for its regular meeting, considering matters including policy decisions, notices of motion, and questions from the public and councillors. Key decisions were made affecting services and the borough's strategic direction. All substantive items were voted on by the full membership of the council.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 129kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Audit 25 Nov 2025 -->
+  <article class="meeting-card" data-type="audit" data-date="2025-11-25" data-text="audit accounts committee 25 november 2025 finance accounts external audit">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">25</div>
+        <div class="card-month">Nov</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Audit and Accounts Committee</div>
+        <span class="card-tag">Audit · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Audit and Accounts Committee reviewed the council's financial governance, internal audit findings, and external audit progress. The committee provides independent oversight of the council's financial management to ensure public money is being spent appropriately and that financial controls are working effectively.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 123kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Planning 19 Nov 2025 -->
+  <article class="meeting-card" data-type="planning" data-date="2025-11-19" data-text="planning committee 19 november 2025 applications appeals">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">19</div>
+        <div class="card-month">Nov</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Wednesday</div>
+        <div class="card-title">Planning Committee</div>
+        <span class="card-tag">Planning · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Planning Committee considered planning applications and appeal updates. A number of development proposals were reviewed, with decisions made on applications affecting residential and commercial properties across the borough.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 158kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Cabinet 18 Nov 2025 -->
+  <article class="meeting-card" data-type="cabinet" data-date="2025-11-18" data-text="cabinet 18 november 2025">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">18</div>
+        <div class="card-month">Nov</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Cabinet</div>
+        <span class="card-tag">Cabinet · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>The Cabinet considered policy matters and service updates across the borough's responsibilities. Decisions were made on items relating to council services, strategic planning, and financial management. All items were approved without recorded disagreements.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 116kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Extraordinary Council 11 Nov 2025 -->
+  <article class="meeting-card" data-type="council" data-date="2025-11-11" data-text="extraordinary council 11 november 2025">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">11</div>
+        <div class="card-month">Nov</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Extraordinary Council</div>
+        <span class="card-tag">Full Council · 7pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p>An extraordinary (special) council meeting was convened to deal with urgent business that could not wait until the next scheduled full council meeting. Extraordinary meetings are called when a matter requires the full council's decision within a shorter timeframe than normal. The specific items discussed required all councillors to vote on significant decisions.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 114kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Audit 20 May 2025 -->
+  <article class="meeting-card" data-type="audit" data-date="2025-05-20" data-text="audit accounts committee 20 may 2025 section 24 azets external audit 2023-24 accounts">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">20</div>
+        <div class="card-month">May</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Tuesday</div>
+        <div class="card-title">Audit and Accounts Committee</div>
+        <span class="card-tag">Audit · 6.30pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>Accounts Backlog Resolved</h3>
+        <p>The committee received the audit plan from Azets (the council's external auditors) for the year ending March 2024. Significantly, a <strong>Section 24 Notice</strong> — a formal warning that the council's accounts were not up to date — <strong>has now been removed</strong>. This is good news for residents, meaning the council has caught up with its financial reporting obligations.</p>
+        <h3>Accounts Approved</h3>
+        <p>The committee approved the council's financial accounts for 2023/24. Officers confirmed the council's finances are in a <strong>robust position</strong> and all legal requirements have been met. Azets presented their audit findings, with all work completed on time.</p>
+        <p>A question was raised about the potential financial impact of <strong>local government reorganisation</strong>, but the Chief Executive said it was too early to assess this.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 86kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Council Appointments 19 May 2025 -->
+  <article class="meeting-card" data-type="council" data-date="2025-05-19" data-text="council appointments 19 may 2025 cabinet committee chairs annual">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">19</div>
+        <div class="card-month">May</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Monday</div>
+        <div class="card-title">Council (Appointments)</div>
+        <span class="card-tag">Full Council · 7pm</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>Annual Appointments Meeting</h3>
+        <p>This was the council's annual housekeeping meeting, setting up roles for the year. <strong>Cllr R Kenney</strong> was named Deputy Leader, with responsibility for town centres regeneration. Other Cabinet members were assigned portfolios covering resources, community, leisure, environment, economic development and planning, and climate action.</p>
+        <h3>Committees Established</h3>
+        <p>The council formally established its committees for 2025/26: Planning, Licensing, Audit and Accounts, and three scrutiny committees. Chairs were appointed for each.</p>
+        <p><strong>Mrs Susan Savage</strong> was reappointed as Town Warden. Most appointments were uncontested.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 255kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Mayor Making 17 May 2025 -->
+  <article class="meeting-card" data-type="council" data-date="2025-05-17" data-text="council mayor making 17 may 2025 jenny barron mayor deputy mayor ceremonial">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-date-block">
+        <div class="card-day">17</div>
+        <div class="card-month">May</div>
+        <div class="card-year-small">2025</div>
+      </div>
+      <div class="card-divider-v"></div>
+      <div class="card-info">
+        <div class="card-weekday">Saturday</div>
+        <div class="card-title">Council (Mayor Making)</div>
+        <span class="card-tag">Full Council · 10.30am</span>
+      </div>
+      <div class="card-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <h3>New Mayor Elected</h3>
+        <p>This was the council's annual ceremonial meeting. <strong>Councillor Jenny Barron</strong> was formally elected as the new Mayor of Stafford Borough. She made the Declaration of Acceptance of Office and Oath of Allegiance to the King, and appointed <strong>Pastor John Marshall</strong> as her Chaplain.</p>
+        <p><strong>Councillor A G Cooper</strong> was appointed as Deputy Mayor. The council formally recorded its thanks to outgoing Mayor <strong>Councillor Frank James</strong>.</p>
+        <p>This was a largely ceremonial occasion with no decisions on services, planning, or finances. 17 councillors sent apologies and were absent.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-note">AI-generated summary · Minutes PDF 131kb</span>
+        <a class="card-source-link" href="https://www.staffordbc.gov.uk/25-26-committee-meetings" target="_blank" rel="noopener">Official minutes ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="empty-state" id="emptyState">
+    <p>No meetings found</p>
+    <small>Try a different search term or filter</small>
+  </div>
+
+</main>
+
+<script>
+  // ── Toggle card open/closed ──────────────────────────────────────────────
+  function toggleCard(header) {
+    const card = header.closest('.meeting-card');
+    card.classList.toggle('open');
+  }
+
+  // ── Search & filter logic ────────────────────────────────────────────────
+  const cards = Array.from(document.querySelectorAll('.meeting-card'));
+  const searchInput = document.getElementById('searchInput');
+  const resultsCount = document.getElementById('resultsCount');
+  const emptyState = document.getElementById('emptyState');
+  const yearDividers = Array.from(document.querySelectorAll('.year-divider'));
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+
+  let currentFilter = 'all';
+  let currentSearch = '';
+
+  function applyFilters() {
+    const searchTerms = currentSearch.toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+
+    cards.forEach(card => {
+      const typeMatch = currentFilter === 'all' || card.dataset.type === currentFilter;
+      const searchText = (
+        card.dataset.text + ' ' +
+        card.querySelector('.card-title').textContent + ' ' +
+        card.querySelector('.card-body-inner').textContent
+      ).toLowerCase();
+
+      const searchMatch = searchTerms.length === 0 ||
+        searchTerms.every(term => searchText.includes(term));
+
+      if (typeMatch && searchMatch) {
+        card.classList.remove('hidden');
+        visible++;
+        // Highlight search terms
+        if (searchTerms.length > 0) {
+          highlightText(card.querySelector('.card-body-inner'), searchTerms);
+        } else {
+          clearHighlights(card.querySelector('.card-body-inner'));
+        }
+      } else {
+        card.classList.add('hidden');
+        clearHighlights(card.querySelector('.card-body-inner'));
+      }
+    });
+
+    // Show/hide year dividers based on whether any cards in that year are visible
+    yearDividers.forEach(div => {
+      const year = div.dataset.year;
+      const yearCards = cards.filter(c =>
+        c.dataset.date.startsWith(year) && !c.classList.contains('hidden')
+      );
+      div.style.display = yearCards.length ? '' : 'none';
+    });
+
+    resultsCount.textContent = visible === cards.length
+      ? `${cards.length} meetings`
+      : `${visible} of ${cards.length} meetings`;
+
+    emptyState.classList.toggle('visible', visible === 0);
+  }
+
+  // Simple highlight — wraps matched text in <mark>
+  function highlightText(el, terms) {
+    clearHighlights(el);
+    if (!el || terms.length === 0) return;
+    walkAndHighlight(el, terms);
+  }
+
+  function walkAndHighlight(node, terms) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      let text = node.textContent;
+      let html = text;
+      terms.forEach(term => {
+        const re = new RegExp(`(${escapeRe(term)})`, 'gi');
+        html = html.replace(re, '<mark>$1</mark>');
+      });
+      if (html !== text) {
+        const span = document.createElement('span');
+        span.innerHTML = html;
+        node.parentNode.replaceChild(span, node);
+      }
+    } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'MARK') {
+      Array.from(node.childNodes).forEach(child => walkAndHighlight(child, terms));
+    }
+  }
+
+  function clearHighlights(el) {
+    if (!el) return;
+    el.querySelectorAll('mark').forEach(m => {
+      m.replaceWith(document.createTextNode(m.textContent));
+    });
+    // Merge adjacent text nodes
+    el.normalize();
+  }
+
+  function escapeRe(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // ── Event listeners ──────────────────────────────────────────────────────
+  searchInput.addEventListener('input', e => {
+    currentSearch = e.target.value;
+    applyFilters();
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  // Initialise count
+  applyFilters();
+</script>
+</body>
+</html>
